@@ -9,8 +9,8 @@ gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 gem "propshaft"
-gem "cssbundling-rails"
-gem "jsbundling-rails"
+gem "tailwindcss-rails"
+gem "importmap-rails"
 gem "turbo-rails" # https://turbo.hotwired.dev
 gem "stimulus-rails" # https://stimulus.hotwired.dev
 gem "image_processing"

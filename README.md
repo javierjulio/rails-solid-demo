@@ -6,9 +6,7 @@ This is a simple Chat application to demo Rails' Solid Trifecta: Solid Cable, So
 
 - Clone this repository
 - Install Ruby with [rbenv](https://github.com/rbenv/rbenv) (see `.ruby-version`)
-- Install Node with [nodenv](https://github.com/nodenv/nodenv) (see `.node-version`)
 - `bundle install`
-- `npm install`
 - `bin/rails db:reset`
 - `bin/dev`
 
