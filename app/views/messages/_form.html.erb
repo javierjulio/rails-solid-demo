@@ -1,9 +1,9 @@
-<div id="message_form">
-  <%= form_with(model: [room, message]) do |form| %>
+<div id="message_form" class="mt-6">
+  <%= form_with(model: [room, message], class: "space-y-4") do |form| %>
     <% if message.errors.any? %>
-      <div role="alert">
-        <strong>Message not sent:</strong>
-        <ul>
+      <div role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <strong class="font-semibold">Message not sent:</strong>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
           <% message.errors.full_messages.each do |error| %>
             <li><%= error %></li>
           <% end %>
@@ -12,13 +12,23 @@
     <% end %>
 
     <div>
-      <%= form.label :author_name, "Display name" %>
-      <%= form.text_field :author_name, maxlength: 40, required: true %>
+      <%= form.label :author_name, "Display name", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :author_name,
+            maxlength: 40,
+            required: true,
+            class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" %>
     </div>
+
     <div>
-      <%= form.label :body, "Message" %>
-      <%= form.text_area :body, rows: 2, maxlength: 1_000, required: true %>
+      <%= form.label :body, "Message", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_area :body,
+            rows: 2,
+            maxlength: 1_000,
+            required: true,
+            class: "block w-full resize-y rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" %>
     </div>
-    <%= form.submit "Send message" %>
+
+    <%= form.submit "Send message",
+          class: "cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-wait disabled:opacity-60 dark:bg-blue-600 dark:hover:bg-blue-500" %>
   <% end %>
 </div>

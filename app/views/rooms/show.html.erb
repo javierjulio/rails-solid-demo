@@ -1,11 +1,21 @@
+<% content_for :title, "#{@room.name} | Rails Solid Demo" %>
+
 <%= turbo_stream_from @room %>
 
-<main class="chat-layout">
-  <section class="chat-main">
-    <h1><%= @room.name %></h1>
-    <p>Chat with another browser, or try <code>@bot help</code>.</p>
+<main class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-3">
+  <section class="min-w-0 md:col-span-2" aria-labelledby="room-title">
+    <h1 id="room-title" class="text-3xl font-bold tracking-tight"><%= @room.name %></h1>
+    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+      Chat with another browser, or try
+      <code class="rounded bg-gray-200 px-1 py-0.5 text-gray-900 dark:bg-gray-800 dark:text-gray-100">@bot help</code>.
+    </p>
 
-    <div id="messages" class="chat-messages" data-controller="chat-scroll">
+    <div id="messages"
+         class="mt-6 h-[55vh] min-h-72 space-y-3 overflow-y-auto rounded-xl border border-gray-200 bg-gray-100 p-4 dark:border-gray-700 dark:bg-gray-900"
+         data-controller="chat-scroll"
+         role="region"
+         aria-label="Messages"
+         tabindex="0">
       <% @messages.each do |message| %>
         <%= render "messages/message", message: message %>
       <% end %>
@@ -14,8 +24,15 @@
     <%= render "messages/form", room: @room, message: @message %>
   </section>
 
-  <aside class="chat-sidebar">
-    <%= turbo_frame_tag "room_stats" do %>
+  <aside class="min-w-0 self-start rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900"
+         aria-label="Room activity">
+    <%= turbo_frame_tag "room_stats",
+          class: "block",
+          data: {
+            controller: "room-stats",
+            room_stats_url_value: room_stats_path(@room),
+            room_stats_interval_value: 15_000
+          } do %>
       <%= render "room_stats/stats", room: @room, stats: @stats %>
     <% end %>
   </aside>

@@ -1,11 +1,14 @@
 <article id="<%= dom_id(message) %>"
-         class="chat-message <%= 'chat-message--bot' if message.bot? %>">
-  <header>
-    <strong><%= message.author_name %></strong>
-    <% if message.bot? %><span class="bot-label">Bot</span><% end %>
-    <time datetime="<%= message.created_at.iso8601 %>">
+         class="rounded-lg border border-gray-200 p-3 <%= message.bot? ? 'border-l-4 border-l-blue-500 bg-blue-50 dark:border-gray-700 dark:border-l-blue-400 dark:bg-blue-950' : 'bg-white dark:border-gray-700 dark:bg-gray-800' %>">
+  <header class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <strong class="break-words text-sm font-semibold"><%= message.author_name %></strong>
+    <% if message.bot? %>
+      <span class="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-200">Bot</span>
+    <% end %>
+    <time datetime="<%= message.created_at.iso8601 %>"
+          class="text-xs text-gray-500 dark:text-gray-400">
       <%= message.created_at.strftime("%H:%M:%S") %>
     </time>
   </header>
-  <p class="chat-body"><%= message.body %></p>
+  <p class="mt-2 whitespace-pre-wrap wrap-anywhere text-sm leading-6"><%= message.body %></p>
 </article>
