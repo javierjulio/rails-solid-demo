@@ -6,22 +6,37 @@ export default class extends Controller {
     interval: { type: Number, default: 15000 }
   }
 
+  initialize() {
+    this.refresh = this.refresh.bind(this)
+  }
+
   connect() {
-    this.timer = window.setInterval(() => this.refresh(), this.intervalValue)
+    this.nextRefreshAt = performance.now() + this.intervalValue
+    document.addEventListener("visibilitychange", this.refresh)
+    this.refresh()
   }
 
   disconnect() {
-    window.clearInterval(this.timer)
+    document.removeEventListener("visibilitychange", this.refresh)
+    window.clearTimeout(this.timer)
   }
 
   refresh() {
-    if (document.hidden || this.element.hasAttribute("busy"))
+    window.clearTimeout(this.timer)
+    if (document.hidden)
       return
 
-    if (this.element.src) {
-      this.element.reload()
-    } else {
-      this.element.src = this.urlValue
+    const now = performance.now()
+    const remaining = this.nextRefreshAt - now
+    if (remaining <= 0 && !this.element.hasAttribute("busy")) {
+      this.nextRefreshAt = now + this.intervalValue
+      if (this.element.src) {
+        this.element.reload()
+      } else {
+        this.element.src = this.urlValue
+      }
     }
+
+    this.timer = window.setTimeout(this.refresh, remaining > 0 ? remaining : this.intervalValue)
   }
 }
