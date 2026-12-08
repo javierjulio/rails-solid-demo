@@ -21,7 +21,10 @@
 
 <p class="mt-5 text-xs text-gray-600 dark:text-gray-400">
   Calculated at:
-  <time datetime="<%= stats[:calculated_at] %>" class="mt-1 block break-all font-mono"><%= stats[:calculated_at] %></time>
+  <% calculated_at = Time.iso8601(stats[:calculated_at]).in_time_zone("America/New_York") %>
+  <time datetime="<%= stats[:calculated_at] %>" class="mt-1 block break-all font-mono">
+    <%= calculated_at.strftime("%b %-d, %Y at %-I:%M:%S %p %Z") %>
+  </time>
 </p>
 <p class="mt-3 text-xs leading-5 text-gray-600 dark:text-gray-400">
   Refreshes every 15 seconds while this tab is visible.
