@@ -1,5 +1,5 @@
 <div id="message_form" class="mt-6">
-  <%= form_with(model: [room, message], class: "space-y-4") do |form| %>
+  <%= form_with(model: [room, message], data: { controller: "chat-name" }, class: "space-y-4") do |form| %>
     <% if message.errors.any? %>
       <div role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
         <strong class="font-semibold">Message not sent:</strong>
@@ -14,9 +14,11 @@
     <div>
       <%= form.label :author_name, "Display name", class: "mb-1 block text-sm font-medium" %>
       <%= form.text_field :author_name,
-            maxlength: 40,
-            required: true,
-            class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" %>
+        maxlength: 40,
+        required: true,
+        autocomplete: "off",
+        data: { chat_name_target: "input", action: "input->chat-name#remember" },
+        class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" %>
     </div>
 
     <div>

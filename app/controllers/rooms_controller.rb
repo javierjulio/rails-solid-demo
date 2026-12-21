@@ -6,7 +6,7 @@ class RoomsController < ApplicationController
       .limit(100)
       .to_a
       .reverse
-    @message = @room.messages.new(author_name: session[:chat_name])
+    @message = @room.messages.new
     @stats = @room.activity_stats
   end
 end

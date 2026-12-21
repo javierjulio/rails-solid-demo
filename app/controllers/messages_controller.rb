@@ -4,8 +4,7 @@ class MessagesController < ApplicationController
     @message = @room.messages.new(message_params.merge(kind: :human))
 
     if @message.save
-      session[:chat_name] = @message.author_name
-      reset_form = @room.messages.new(author_name: session[:chat_name])
+      reset_form = @room.messages.new
 
       respond_to do |format|
         format.turbo_stream do
