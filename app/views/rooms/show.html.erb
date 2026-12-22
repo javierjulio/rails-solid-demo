@@ -3,7 +3,11 @@
 <%= turbo_stream_from @room %>
 
 <main class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-3">
-  <section class="min-w-0 md:col-span-2" aria-labelledby="room-title">
+  <section class="min-w-0 md:col-span-2"
+           aria-labelledby="room-title"
+           data-controller="room-signals"
+           data-room-signals-room-slug-value="<%= @room.slug %>"
+           data-action="input->room-signals#typing">
     <h1 id="room-title" class="text-3xl font-bold tracking-tight"><%= @room.name %></h1>
     <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
       Chat with another browser, or try
@@ -20,6 +24,9 @@
         <%= render "messages/message", message: message %>
       <% end %>
     </div>
+
+    <p data-room-signals-target="typing"
+       class="mt-2 min-h-5 text-sm italic text-gray-600 dark:text-gray-400"></p>
 
     <%= render "messages/form", room: @room, message: @message %>
   </section>
