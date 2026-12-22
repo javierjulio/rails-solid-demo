@@ -1,38 +1,39 @@
 class MessagesController < ApplicationController
   def create
     @room = Room.find_by!(slug: params[:room_id])
-    @message = @room.messages.new(message_params.merge(kind: :human))
+    submission = MessageSubmission.new(room: @room, attributes: message_params)
+    @message = submission.message
 
-    if @message.save
+    if submission.save
       reset_form = @room.messages.new
 
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
-            "message_form",
-            partial: "messages/form",
+            "message_form", partial: "messages/form",
             locals: { room: @room, message: reset_form }
           )
         end
         format.html { redirect_to room_path(@room), status: :see_other }
       end
     else
+      status = submission.storage_failed? ? :service_unavailable : :unprocessable_entity
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
-            "message_form",
-            partial: "messages/form",
+            "message_form", partial: "messages/form",
             locals: { room: @room, message: @message }
-          ), status: :unprocessable_entity
+          ), status: status
         end
         format.html do
           @messages = @room.messages
+            .with_attached_attachment
             .order(created_at: :desc, id: :desc)
             .limit(100)
             .to_a
             .reverse
           @stats = @room.activity_stats
-          render "rooms/show", status: :unprocessable_entity
+          render "rooms/show", status: status
         end
       end
     end
@@ -41,6 +42,6 @@ class MessagesController < ApplicationController
   private
 
   def message_params
-    params.expect(message: %i[author_name body])
+    params.expect(message: %i[author_name body attachment])
   end
 end
