@@ -2,8 +2,8 @@ class CreateMessages < ActiveRecord::Migration[8.1]
   def change
     create_table :messages do |t|
       t.references :room, null: false, foreign_key: true
-      t.string :author_name, null: false
-      t.text :body, null: false
+      t.string :author_name, null: false, default: ""
+      t.text :body, null: false, default: ""
       t.string :kind, null: false, default: "human"
       t.bigint :in_reply_to_id
 
